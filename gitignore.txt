@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+build/
+public/game.js
+public/game.wasm
+
+# Compiled files
+*.o
+*.out
+*.obj
+*.exe
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Emscripten SDK (optional - keep if you want to track it)
+emsdk/
+
+# Documentation files (temporary)
+ALTERNATIVE_SETUP.md
+FINAL_STEPS.md
+GAME_IS_LIVE.md
+PROJECT_STATUS.md
+QUICK_START.md
+
+# Build scripts for setup
+setup.bat
+setup-emscripten.ps1
+build-and-run.bat

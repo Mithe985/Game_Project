@@ -1,0 +1,37 @@
+{
+  "name": "flappy-bird-wasm",
+  "version": "1.0.0",
+  "description": "Flappy Bird game using WebAssembly and C++",
+  "main": "index.js",
+  "scripts": {
+    "build:wasm": "emcc src/game.cpp -o public/game.js -s WASM=1 -s EXPORTED_RUNTIME_METHODS=[ccall,cwrap] -s ALLOW_MEMORY_GROWTH=1 -s MODULARIZE=1 -s EXPORT_NAME=createGameModule -O3 --bind",
+    "build:react": "webpack --mode production",
+    "build": "npm run build:wasm && npm run build:react",
+    "dev:wasm": "emcc src/game.cpp -o public/game.js -s WASM=1 -s EXPORTED_RUNTIME_METHODS=[ccall,cwrap] -s ALLOW_MEMORY_GROWTH=1 -s MODULARIZE=1 -s EXPORT_NAME=createGameModule -g --bind",
+    "dev": "npm run dev:wasm && webpack serve --mode development --open",
+    "start": "webpack serve --mode development --open",
+    "compile": "node compile.js"
+  },
+  "keywords": ["flappy-bird", "webassembly", "c++", "react", "game"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.23.0",
+    "@babel/preset-react": "^7.22.15",
+    "@babel/preset-typescript": "^7.23.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "babel-loader": "^9.1.3",
+    "css-loader": "^6.8.1",
+    "html-webpack-plugin": "^5.5.3",
+    "style-loader": "^3.3.3",
+    "typescript": "^5.2.2",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  }
+}
